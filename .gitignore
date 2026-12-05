@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# IDE / Agent / OS artifacts
+.zcode/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
