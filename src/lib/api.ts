@@ -69,6 +69,10 @@ export function onOpenSettings(cb: () => void): Promise<UnlistenFn> {
   return listen("open-settings", () => cb());
 }
 
+export function onPopoverShown(cb: () => void): Promise<UnlistenFn> {
+  return listen("popover-shown", () => cb());
+}
+
 export function onOsdUpdate(cb: (payload: OsdPayload) => void): Promise<UnlistenFn> {
   return listen<OsdPayload>("osd-update", (event) => cb(event.payload));
 }

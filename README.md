@@ -27,7 +27,7 @@ Control your **HDMI monitor audio volume** and **unified hardware + software bri
 - **Per-display Engine & Endpoint Preferences**: Switch between `Auto`, `DDC`, and `WASAPI`, or bind a specific WASAPI endpoint per display in Preferences.
 
 ### 3. BetterDisplay-Style System Tray Experience
-- **Anchored Acrylic Popover**: Click the system tray icon to open a clean Win11 rounded translucent popover directly above the clicked tray icon; auto-hides on blur or `Esc`.
+- **DPI-Aware High-Contrast Dark Popover**: Click the system tray icon to open a crisp Win11 rounded dark obsidian popover anchored right above the clicked tray icon — automatically adapts across resolution and DPI scaling changes, with sleek pill sliders, red muted volume indicator at `0%`, and auto-hide on blur or `Esc`.
 - **Multi-Monitor Support & Brightness Linking**: Identifies real EDID monitor names and interfaces (`HDMI`, `DisplayPort`, `USB-C / DP`, `Built-in`), with one-click brightness linking across all connected displays.
 - **Global Hotkeys, OSD Toast & Anti-Blackout Restore**: Adjust the display under your cursor from anywhere, with a compact bottom OSD indicator and instant panic/emergency restore.
 - **Bilingual UI (Chinese / English)**: Switch between **中文** and **English** live in Preferences — updates the popover, system tray menu, tooltip, OSD toasts, and hotkey labels simultaneously.
@@ -55,7 +55,7 @@ All shortcuts can be customized or disabled in **Preferences**:
 ## Installation
 
 ### Download Installer (Recommended)
-1. Download the latest Windows installer (`Monitor-Controller_0.1.0_x64-setup.exe`) from [**Releases**](https://github.com/dastuer/monitor-controller/releases/latest).
+1. Download the latest Windows installer (`Monitor-Controller_0.1.1_x64-setup.exe`) from [**Releases**](https://github.com/dastuer/monitor-controller/releases/latest).
 2. Run the installer. Monitor Controller will start in the Windows system tray.
 3. Click the tray icon to open the control panel, or right-click for quick actions and Preferences.
 
@@ -94,7 +94,7 @@ npx tauri build --bundles nsis
 ```
 
 The generated installer will be located at:
-`src-tauri/target/release/bundle/nsis/Monitor Controller_0.1.0_x64-setup.exe`
+`src-tauri/target/release/bundle/nsis/Monitor Controller_0.1.1_x64-setup.exe`
 
 ---
 

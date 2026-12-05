@@ -1,6 +1,6 @@
 [package]
 name = "monitor-controller"
-version = "0.1.0"
+version = "0.1.1"
 description = "BetterDisplay-inspired Windows monitor controller with HDMI volume and unified hardware/software brightness"
 authors = ["dastuer"]
 license = "MIT"

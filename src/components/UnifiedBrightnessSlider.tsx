@@ -108,14 +108,14 @@ export function UnifiedBrightnessSlider({
       : "0px";
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       <div className="flex items-center justify-between text-[12px] leading-tight">
-        <span className="text-white/65 font-normal">{label}</span>
-        <span className="text-white/75 font-normal tabular-nums">{totalPercent}%</span>
+        <span className="text-white/90 font-medium">{label}</span>
+        <span className="text-white font-semibold tabular-nums">{totalPercent}%</span>
       </div>
 
       <div className="flex items-center gap-2.5">
-        <Sun className="w-[15px] h-[15px] shrink-0 text-white/80" strokeWidth={2} />
+        <Sun className="w-[15px] h-[15px] shrink-0 text-white/90" strokeWidth={2} />
 
         <div
           ref={trackRef}
@@ -131,15 +131,15 @@ export function UnifiedBrightnessSlider({
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
           onKeyDown={handleKeyDown}
-          className="relative h-[22px] flex-1 flex items-center cursor-pointer select-none outline-none group"
+          className="relative h-[18px] flex-1 flex items-center cursor-pointer select-none outline-none group"
         >
           {/* Slim BetterDisplay track */}
-          <div className="relative w-full h-[6px] rounded-full bg-white/[0.22] overflow-hidden pointer-events-none">
+          <div className="relative w-full h-[4px] rounded-full bg-white/[0.16] ring-1 ring-inset ring-white/[0.08] overflow-hidden pointer-events-none">
             {/* Software segment fill (subtle softer white) */}
             {currentVal > 0.1 && (
               <div
                 className={`absolute inset-y-0 left-0 rounded-l-full ${
-                  hardwareSupported ? "bg-white/75" : "bg-white"
+                  hardwareSupported ? "bg-white/65" : "bg-white"
                 }`}
                 style={{ width: swFillWidthExpr }}
               />
@@ -161,15 +161,15 @@ export function UnifiedBrightnessSlider({
           {hardwareSupported && (
             <div
               aria-hidden="true"
-              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[1px] h-[10px] rounded-full bg-white/50 pointer-events-none"
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[1.5px] h-[8px] rounded-full bg-white/60 pointer-events-none"
               style={{ left: splitCenterExpr }}
             />
           )}
 
-          {/* Oversized floating white BetterDisplay thumb knob */}
+          {/* Sleek flat pill white BetterDisplay thumb knob */}
           <div
             aria-hidden="true"
-            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[22px] h-[20px] rounded-full bg-white pointer-events-none transition-transform duration-75 shadow-[0_1px_4px_rgba(0,0,0,0.35),0_0_0_0.5px_rgba(0,0,0,0.08)] group-focus-visible:ring-2 group-focus-visible:ring-white/60 ${
+            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[22px] h-[14px] rounded-full bg-white pointer-events-none transition-transform duration-75 shadow-[0_2px_6px_rgba(0,0,0,0.55),0_0_0_0.5px_rgba(0,0,0,0.2)] group-focus-visible:ring-2 group-focus-visible:ring-white/75 ${
               dragging ? "scale-[1.06]" : ""
             }`}
             style={{ left: knobCenterExpr }}

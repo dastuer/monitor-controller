@@ -27,7 +27,7 @@
 - **按显示器独立配置**：可在「偏好设置」中为每台显示器自由切换 `自动` / `DDC` / `WASAPI` 模式，或手动绑定指定音频输出端点。
 
 ### 3. BetterDisplay 风格系统托盘体验
-- **紧贴托盘的毛玻璃弹窗**：左键点击托盘图标在正上方弹出 Windows 11 原生圆角亚克力面板，失焦或按 `Esc` 自动收起；右键托盘图标提供常用快捷操作。
+- **DPI 自适应高对比度暗色弹窗**：左键点击托盘图标在正上方弹出 Windows 11 原生圆角深邃暗色面板，切换桌面分辨率与系统缩放自动适配不错位；纤薄胶囊滑块搭配音量归零红色静音图标，失焦或按 `Esc` 自动收起；右键托盘图标提供常用快捷操作。
 - **多显示器识别与亮度联动**：通过 `QueryDisplayConfig` 读取真实 EDID 显示器型号与物理接口（`HDMI`、`DisplayPort`、`USB-C / DP`、`Built-in`），支持一键开启多屏亮度联动。
 - **全局快捷键、OSD 浮窗与防黑屏恢复**：随时调节鼠标所在显示器的亮度与音量；弹窗隐藏时在屏幕底部弹出迷你 OSD 提示条。
 - **中英双语界面**：可在「偏好设置」中一键切换 **中文 / English**，前端面板、系统托盘右键菜单、悬停提示、OSD 浮窗与快捷键状态实时同步切换。
@@ -55,7 +55,7 @@
 ## 安装使用
 
 ### 下载安装包（推荐）
-1. 前往 [**Releases**](https://github.com/dastuer/monitor-controller/releases/latest) 下载最新的 Windows 安装包（`Monitor-Controller_0.1.0_x64-setup.exe`）。
+1. 前往 [**Releases**](https://github.com/dastuer/monitor-controller/releases/latest) 下载最新的 Windows 安装包（`Monitor-Controller_0.1.1_x64-setup.exe`）。
 2. 双击运行安装，程序会自动驻留于 Windows 系统托盘。
 3. 左键点击托盘图标即可调节亮度与音量；右键可打开偏好设置、刷新设备或一键恢复亮度。
 
@@ -94,7 +94,7 @@ npx tauri build --bundles nsis
 ```
 
 构建完成后安装包位于：
-`src-tauri/target/release/bundle/nsis/Monitor Controller_0.1.0_x64-setup.exe`
+`src-tauri/target/release/bundle/nsis/Monitor Controller_0.1.1_x64-setup.exe`
 
 ---
 

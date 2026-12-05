@@ -68,8 +68,8 @@ function ToggleRow({
   return (
     <label className="flex items-center justify-between gap-3 py-1 cursor-pointer">
       <div className="min-w-0">
-        <div className="text-[11.5px] font-medium text-white/90">{label}</div>
-        {description && <div className="text-[10px] text-white/45 mt-0.5">{description}</div>}
+        <div className="text-[11.5px] font-medium text-white/95">{label}</div>
+        {description && <div className="text-[10px] text-white/65 mt-0.5 leading-snug">{description}</div>}
       </div>
       <button
         type="button"
@@ -77,12 +77,12 @@ function ToggleRow({
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`relative w-8 h-[18px] rounded-full transition-colors shrink-0 cursor-pointer ${
-          checked ? "bg-white/90" : "bg-white/20"
+          checked ? "bg-white" : "bg-white/25"
         }`}
       >
         <span
           className={`block w-3.5 h-3.5 rounded-full shadow transition-transform ${
-            checked ? "translate-x-4 bg-[#1b202b]" : "translate-x-0.5 bg-white"
+            checked ? "translate-x-4 bg-[#14171f]" : "translate-x-0.5 bg-white"
           }`}
         />
       </button>
@@ -137,15 +137,15 @@ export function SettingsPanel({
   return (
     <div className="space-y-3 pb-1">
       <section className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/85">
-          <Languages className="w-3.5 h-3.5 text-white/55 shrink-0" />
+        <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/95">
+          <Languages className="w-3.5 h-3.5 text-white/75 shrink-0" />
           <span>{messages.languageLabel}</span>
         </div>
 
         <div
           role="radiogroup"
           aria-label={messages.languageSection}
-          className="flex items-center gap-0.5 bg-white/[0.08] p-0.5 rounded-md shrink-0"
+          className="flex items-center gap-0.5 bg-white/[0.08] ring-1 ring-inset ring-white/[0.08] p-0.5 rounded-md shrink-0"
         >
           {LANGUAGE_OPTIONS.map((opt) => {
             const active = (settings.language ?? "zh-CN") === opt.id;
@@ -158,8 +158,8 @@ export function SettingsPanel({
                 onClick={() => updateField("language", opt.id)}
                 className={`px-2.5 py-0.5 rounded text-[10.5px] transition-colors cursor-pointer ${
                   active
-                    ? "bg-white/24 text-white font-medium"
-                    : "text-white/60 hover:text-white/90"
+                    ? "bg-white text-[#14171f] font-semibold shadow-sm"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 {opt.label}
@@ -169,13 +169,13 @@ export function SettingsPanel({
         </div>
       </section>
 
-      <section className="pt-2.5 border-t border-white/[0.08] space-y-2.5">
-        <h3 className="text-[11px] font-medium text-white/55">{messages.brightnessSection}</h3>
+      <section className="pt-2.5 border-t border-white/[0.10] space-y-2.5">
+        <h3 className="text-[11px] font-semibold text-white/80">{messages.brightnessSection}</h3>
 
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-white/75">{messages.splitPointLabel}</span>
-            <span className="text-white/85 tabular-nums">{settings.splitPoint}%</span>
+            <span className="text-white/90">{messages.splitPointLabel}</span>
+            <span className="text-white font-semibold tabular-nums">{settings.splitPoint}%</span>
           </div>
           <input
             type="range"
@@ -186,13 +186,15 @@ export function SettingsPanel({
             onChange={(e) => updateField("splitPoint", Number(e.target.value))}
             className="w-full accent-white cursor-pointer"
           />
-          <p className="text-[10px] text-white/45">{messages.splitPointHint}</p>
+          <p className="text-[10px] text-white/65 leading-snug">{messages.splitPointHint}</p>
         </div>
 
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-white/75">{messages.minVisibilityLabel}</span>
-            <span className="text-white/85 tabular-nums">{settings.minVisibilityPercent}%</span>
+            <span className="text-white/90">{messages.minVisibilityLabel}</span>
+            <span className="text-white font-semibold tabular-nums">
+              {settings.minVisibilityPercent}%
+            </span>
           </div>
           <input
             type="range"
@@ -215,21 +217,21 @@ export function SettingsPanel({
         <button
           type="button"
           onClick={onEmergencyRestore}
-          className="w-full py-1.5 px-3 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-100 text-[11.5px] font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="w-full py-1.5 px-3 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 ring-1 ring-inset ring-amber-300/25 text-amber-100 text-[11.5px] font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
           <span>{messages.emergencyRestoreButton}</span>
         </button>
       </section>
 
-      <section className="pt-2.5 border-t border-white/[0.08] space-y-2.5">
-        <div className="flex items-center gap-1.5 text-[11px] font-medium text-white/55">
+      <section className="pt-2.5 border-t border-white/[0.10] space-y-2.5">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/80">
           <Volume2 className="w-3.5 h-3.5" />
           <span>{messages.audioSection}</span>
         </div>
 
         {displays.length === 0 ? (
-          <div className="text-[10.5px] text-white/45">{messages.noDisplaysDetected}</div>
+          <div className="text-[10.5px] text-white/65">{messages.noDisplaysDetected}</div>
         ) : (
           <div className="space-y-2.5">
             {displays.map((d) => {
@@ -241,20 +243,23 @@ export function SettingsPanel({
                     : messages.activeEngineNone;
 
               return (
-                <div key={d.id} className="space-y-2 rounded-lg bg-black/25 p-2">
+                <div
+                  key={d.id}
+                  className="space-y-2 rounded-lg bg-white/[0.05] ring-1 ring-inset ring-white/[0.08] p-2.5"
+                >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-white/85 truncate">
+                    <span className="text-[11.5px] font-semibold text-white/95 truncate">
                       {d.name}
                     </span>
-                    <span className="text-[10px] text-white/50 shrink-0">
+                    <span className="text-[10px] font-medium text-white/70 shrink-0">
                       {messages.activeEnginePrefix}
                       {activeLabel}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] text-white/60">{messages.engineModeLabel}</span>
-                    <div className="flex items-center gap-0.5 bg-white/[0.06] p-0.5 rounded-md">
+                    <span className="text-[10.5px] text-white/80">{messages.engineModeLabel}</span>
+                    <div className="flex items-center gap-0.5 bg-white/[0.08] ring-1 ring-inset ring-white/[0.08] p-0.5 rounded-md">
                       {(
                         [
                           { id: "auto", label: messages.engineAuto },
@@ -273,8 +278,8 @@ export function SettingsPanel({
                           onClick={() => onEngineChange(d.id, opt.id, d.boundAudioEndpointId)}
                           className={`px-2 py-0.5 rounded text-[10px] transition-colors cursor-pointer ${
                             d.volumeEngineMode === opt.id
-                              ? "bg-white/22 text-white font-medium"
-                              : "text-white/60 hover:text-white/90"
+                              ? "bg-white text-[#14171f] font-semibold shadow-sm"
+                              : "text-white/80 hover:text-white"
                           }`}
                         >
                           {opt.label}
@@ -284,15 +289,17 @@ export function SettingsPanel({
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-[10px] text-white/55">{messages.wasapiEndpointLabel}</div>
+                    <div className="text-[10px] font-medium text-white/75">
+                      {messages.wasapiEndpointLabel}
+                    </div>
                     <div className="max-h-24 overflow-y-auto glass-scroll space-y-1">
                       <button
                         type="button"
                         onClick={() => onEngineChange(d.id, d.volumeEngineMode, null)}
-                        className={`w-full text-left px-2 py-1 rounded-md text-[10px] transition-colors cursor-pointer flex items-center justify-between ${
+                        className={`w-full text-left px-2 py-1 rounded-md text-[10.5px] transition-colors cursor-pointer flex items-center justify-between ${
                           d.boundAudioEndpointId === null
-                            ? "bg-white/18 text-white"
-                            : "bg-white/[0.04] text-white/70 hover:bg-white/[0.1]"
+                            ? "bg-white/[0.18] ring-1 ring-inset ring-white/25 text-white font-medium"
+                            : "bg-white/[0.05] text-white/80 hover:bg-white/[0.12] hover:text-white"
                         }`}
                       >
                         <span>{messages.autoMatchEndpoint}</span>
@@ -312,14 +319,14 @@ export function SettingsPanel({
                               ep.id,
                             )
                           }
-                          className={`w-full text-left px-2 py-1 rounded-md text-[10px] transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-2 py-1 rounded-md text-[10.5px] transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                             d.boundAudioEndpointId === ep.id
-                              ? "bg-white/18 text-white"
-                              : "bg-white/[0.04] text-white/75 hover:bg-white/[0.1]"
+                              ? "bg-white/[0.18] ring-1 ring-inset ring-white/25 text-white font-medium"
+                              : "bg-white/[0.05] text-white/80 hover:bg-white/[0.12] hover:text-white"
                           }`}
                         >
                           <span className="truncate">{ep.friendlyName}</span>
-                          <span className="text-[9px] text-white/50 shrink-0">
+                          <span className="text-[9.5px] font-medium text-white/65 shrink-0">
                             {ep.isHdmiDisplayAudio ? messages.hdmiTag : messages.systemTag}
                           </span>
                         </button>
@@ -333,8 +340,8 @@ export function SettingsPanel({
         )}
       </section>
 
-      <section className="pt-2.5 border-t border-white/[0.08] space-y-1">
-        <h3 className="text-[11px] font-medium text-white/55 mb-1">{messages.systemSection}</h3>
+      <section className="pt-2.5 border-t border-white/[0.10] space-y-1">
+        <h3 className="text-[11px] font-semibold text-white/80 mb-1">{messages.systemSection}</h3>
 
         <ToggleRow
           label={messages.autostartLabel}
@@ -363,8 +370,8 @@ export function SettingsPanel({
         />
       </section>
 
-      <section className="pt-2.5 border-t border-white/[0.08] space-y-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-medium text-white/55">
+      <section className="pt-2.5 border-t border-white/[0.10] space-y-2">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/80">
           <Keyboard className="w-3.5 h-3.5" />
           <span>{messages.hotkeysSection}</span>
         </div>
@@ -388,7 +395,7 @@ export function SettingsPanel({
                       <AlertCircle className="w-3 h-3 text-amber-300 shrink-0" />
                     </span>
                   )}
-                  <span className="text-white/75 truncate">{row.label}</span>
+                  <span className="text-white/90 truncate">{row.label}</span>
                 </div>
 
                 <input
@@ -411,8 +418,8 @@ export function SettingsPanel({
                   }}
                   className={`w-32 px-2 py-0.5 rounded-md text-center text-[10.5px] font-mono outline-none transition-colors cursor-pointer ${
                     isCapturing
-                      ? "bg-white/25 text-white"
-                      : "bg-black/30 text-white/85 hover:bg-black/45"
+                      ? "bg-white text-[#14171f] font-semibold"
+                      : "bg-white/[0.08] ring-1 ring-inset ring-white/[0.10] text-white/95 hover:bg-white/[0.14]"
                   }`}
                 />
               </div>

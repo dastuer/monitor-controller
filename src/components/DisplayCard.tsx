@@ -27,16 +27,18 @@ export function DisplayCard({
       {showTitleRow && (
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <h2 className="text-[11.5px] font-medium text-white/90 truncate">
+            <h2 className="text-[12px] font-semibold text-white/95 truncate">
               {display.name}
             </h2>
             {display.isPrimary && (
-              <span className="text-[9.5px] text-white/45 shrink-0">{messages.primaryBadge}</span>
+              <span className="px-1.5 py-[1px] rounded bg-white/[0.09] text-[9.5px] font-medium text-white/75 shrink-0">
+                {messages.primaryBadge}
+              </span>
             )}
           </div>
           <span
             title={display.statusNote ?? display.gdiName}
-            className="text-[10px] text-white/45 shrink-0"
+            className="text-[10px] font-medium text-white/65 shrink-0"
           >
             {display.connectionLabel}
           </span>
@@ -56,6 +58,7 @@ export function DisplayCard({
         label={messages.volumeLabel}
         unavailableLabel={messages.volumeUnavailable}
         volume={display.volume}
+        muted={display.muted}
         volumeSupported={display.volumeSupported}
         onVolumeChange={(next) => onVolumeChange(display.id, next)}
       />

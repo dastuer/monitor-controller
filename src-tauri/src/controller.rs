@@ -22,7 +22,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, Position};
+use tauri::{AppHandle, Emitter, Manager};
 use windows::Win32::Foundation::POINT;
 use windows::Win32::UI::WindowsAndMessaging::GetCursorPos;
 
@@ -125,10 +125,11 @@ impl AppController {
         });
         *ctrl.wasapi.lock() = Some(wasapi);
 
-        // Start display hotplug & wake-from-sleep Win32 watcher.
+        // Start display hotplug, resolution/DPI change & wake-from-sleep Win32 watcher.
         let ctrl_watch = Arc::downgrade(&ctrl);
         let watcher = DisplayTopologyWatcher::start(move || {
             if let Some(c) = ctrl_watch.upgrade() {
+                crate::on_display_topology_changed(&c.app);
                 c.refresh_monitors();
             }
         });
@@ -1067,18 +1068,12 @@ impl AppController {
             return;
         };
 
-        if let Ok(size) = osd.outer_size() {
-            let width = size.width as i32;
-            let height = size.height as i32;
-            if monitor_rect.width() > 0 {
-                let x = monitor_rect.left + (monitor_rect.width() - width) / 2;
-                let y = monitor_rect.bottom - height - 96;
-                let _ = osd.set_position(Position::Physical(PhysicalPosition { x, y }));
-            }
-        }
-
-        let _ = osd.emit("osd-update", payload);
-        let _ = osd.show();
+        let osd_sync = osd.clone();
+        let _ = self.app.run_on_main_thread(move || {
+            crate::sync_osd_geometry(&osd_sync, monitor_rect);
+            let _ = osd_sync.emit("osd-update", payload);
+            let _ = osd_sync.show();
+        });
         let exempt = self.inner.lock().exempt_hwnds.clone();
         self.overlays.lock().update_exempt_hwnds(exempt);
 
